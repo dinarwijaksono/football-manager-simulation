@@ -16,7 +16,7 @@
 
             <button class="btn btn-sm btn-primary w-full mb-3">Lanjutkan Permainan</button>
             <button class="btn btn-sm btn-primary w-full mb-4">Permainan Baru</button>
-            <button class="btn btn-sm btn-secondary w-full mb-3">Pengaturan</button>
+            <a href="/setting" class="btn btn-sm btn-secondary w-full mb-3">Pengaturan</a>
 
         </section>
     </div>

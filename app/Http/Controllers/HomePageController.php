@@ -10,4 +10,9 @@ class HomePageController extends Controller
     {
         return view('home-page.index');
     }
+
+    public function setting()
+    {
+        return view('home-page.setting');
+    }
 }
