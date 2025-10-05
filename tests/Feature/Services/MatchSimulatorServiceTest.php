@@ -37,7 +37,5 @@ class MatchSimulatorServiceTest extends TestCase
         $response = $this->matchSimulatorService->simulate($home, $away);
 
         $this->assertIsArray($response);
-
-        dd($response);
     }
 }
