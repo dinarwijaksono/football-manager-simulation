@@ -25,6 +25,11 @@ class DivisionTemplateList extends Component
         ];
     }
 
+    public function seenEditDivisionModal($id)
+    {
+        $this->dispatch('set-seen', id: $id)->to(EditDivisionModal::class);
+    }
+
     public function render()
     {
         return view('livewire.setting.division-template-list');

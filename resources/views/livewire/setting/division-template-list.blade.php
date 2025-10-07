@@ -21,17 +21,18 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @for ($i = 0; $i < count($info); $i++)
+                            @foreach ($info as $key)
                                 <tr class="hover:bg-base-200">
-                                    <th class="text-center w-1/12">{{ $i + 1 }}</th>
-                                    <td class="w-auto">{{ $info[$i]->name }}</td>
-                                    <td class="w-1 text-center">{{ $info[$i]->level }}</td>
-                                    <td class="w-1 text-center">{{ $info[$i]->number_of_club }}</td>
+                                    <th class="text-center w-1/12">{{ $loop->iteration }}</th>
+                                    <td class="w-auto">{{ $key->name }}</td>
+                                    <td class="w-1 text-center">{{ $key->level }}</td>
+                                    <td class="w-1 text-center">{{ $key->number_of_club }}</td>
                                     <td class="w-1/12">
-                                        <button class="btn btn-xs btn-primary w-full">Edit</button>
+                                        <button type="button" wire:click="seenEditDivisionModal('{{ $key->id }}')"
+                                            class="btn btn-xs btn-primary w-full">Edit</button>
                                     </td>
                                 </tr>
-                            @endfor
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
