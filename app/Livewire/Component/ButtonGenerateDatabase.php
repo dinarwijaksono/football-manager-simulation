@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Component;
 
+use App\Livewire\Setting\DivisionTemplateList;
 use App\Models\DivisionTemplate;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
@@ -27,7 +28,7 @@ class ButtonGenerateDatabase extends Component
                     'country' => 'indonesia',
                     'name' => 'Indonesia Liga 2',
                     'level' => 2,
-                    'number_of_club' => 10
+                    'number_of_club' => 16
                 ],
                 [
                     'country' => 'jepang',
@@ -39,11 +40,12 @@ class ButtonGenerateDatabase extends Component
                     'country' => 'jepang',
                     'name' => 'Jepang 2',
                     'level' => 2,
-                    'number_of_club' => 10
+                    'number_of_club' => 16
                 ]
             ]);
 
             $this->dispatch('generate-success');
+            $this->dispatch('refresh')->to(DivisionTemplateList::class);
 
             DB::commit();
         } catch (\Throwable $th) {
