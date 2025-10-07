@@ -14,5 +14,6 @@ abstract class TestCase extends BaseTestCase
         config(['database.default' => 'mysql-test']);
 
         DB::table('users')->delete();
+        DB::table('division_templates')->delete();
     }
 }
