@@ -3,7 +3,6 @@
 namespace App\Livewire\Setting;
 
 use App\Models\DivisionTemplate;
-use Illuminate\Support\Carbon;
 use Livewire\Component;
 
 class EditDivisionModal extends Component
@@ -37,11 +36,11 @@ class EditDivisionModal extends Component
         DivisionTemplate::where('id', $this->id)
             ->update([
                 'name' => $this->name,
-                'number_of_club' => $this->numberOfClub,
-                'updated_at' => Carbon::now()
+                'number_of_club' => $this->numberOfClub
             ]);
 
         $this->dispatch('update-success');
+        $this->reset(['id', 'name', 'numberOfClub']);
     }
 
     public function setHidden()
@@ -53,7 +52,13 @@ class EditDivisionModal extends Component
     {
         $this->isHidden = false;
 
-        $division = DivisionTemplate::where('id', $id)->first();
+        $division = DivisionTemplate::find($id);
+
+        if (!$division) {
+            $this->dispatch('division-not-found');
+            $this->setHidden();
+            return;
+        }
 
         $this->id = $id;
         $this->name = $division->name;
