@@ -12,6 +12,20 @@ class DivisionTemplateSeeder extends Seeder
      */
     public function run(): void
     {
-        DivisionTemplate::factory()->count(10)->create();
+        DivisionTemplate::create([
+            'country_id' => 'id_ID',
+            'country' => 'indonesia',
+            'name' => 'Indonesia Super',
+            'level' => 1,
+            'number_of_club' => 10
+        ]);
+
+        DivisionTemplate::create([
+            'country_id' => 'id_ID',
+            'country' => 'indonesia',
+            'name' => 'Indonesia Liga 2',
+            'level' => 1,
+            'number_of_club' => 10
+        ]);
     }
 }

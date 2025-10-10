@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('division_templates', function (Blueprint $table) {
             $table->id();
+            $table->string('country_id', 10);
             $table->string('country', 100);
             $table->string('name', 100);
             $table->integer('level');
