@@ -8,7 +8,14 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Artisan::command('migrate:fresh-test', function () {
-    config(['database.default' => 'mysql-test']);
+
+    if (env("DB_CONNECTION") == 'mysql') {
+        config(['database.default' => 'mysql-test']);
+    }
+
+    if (env("DB_CONNECTION") == 'sqlite') {
+        config(['database.default' => 'sqlite-test']);
+    }
 
     Artisan::call('migrate:fresh');
 
