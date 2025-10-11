@@ -16,12 +16,13 @@
 
             <div class="flex justify-between p-2">
                 <h3 class="font-semibold">Pilih Club untuk dilatih</h3>
+
+                <button type="button" class="btn btn-xs btn-warning">Kembali ke home</button>
             </div>
 
             @livewire('setting.club-template-list')
 
             <div class="flex justify-end p-2 gap-2">
-                <a href="/create-profile" class="btn btn-sm btn-error">Kembali</a>
                 <a href="/dashboard" class="btn btn-sm btn-primary">Pilih tanpa pekerjaan</a>
             </div>
 

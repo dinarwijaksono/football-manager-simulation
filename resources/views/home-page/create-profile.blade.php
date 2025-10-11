@@ -18,23 +18,31 @@
                 <h3 class="font-semibold">Buat Profile</h3>
             </div>
 
-            <div class="card w-full bg-base-100 shadow-sm">
-                <div class="card-body">
+            <form action="/store-profile" method="post">
+                @csrf
 
-                    <fieldset class="fieldset mb-3">
-                        <legend class="fieldset-legend">Nama</legend>
-                        <input type="text" class="input w-full" placeholder="Type here" />
-                        <p class="label text-error text-md italic">Lorem ipsum dolor sit amet consectetur adipisicing.
-                        </p>
-                    </fieldset>
+                <div class="card w-full bg-base-100 shadow-sm">
+                    <div class="card-body">
 
+                        <fieldset class="fieldset mb-3">
+                            <legend class="fieldset-legend">Nama</legend>
+                            <input type="text" name="name"
+                                class="input w-full ring-0 outline-0 focus:outline-none focus:ring-0 focus:shadow-none"
+                                placeholder="Type here" autocomplete="off" autofocus />
+
+                            @error('name')
+                                <p class="label text-error text-md italic">{{ $message }}</p>
+                            @enderror
+                        </fieldset>
+
+                    </div>
                 </div>
-            </div>
 
-            <div class="flex justify-end p-2 gap-2">
-                <a href="/" class="btn btn-sm btn-error">Kembali</a>
-                <a href="/select-club" class="btn btn-sm btn-primary">Simpan</a>
-            </div>
+                <div class="flex justify-end p-2 gap-2">
+                    <a href="/" class="btn btn-sm btn-error">Kembali</a>
+                    <button type="submit" class="btn btn-sm btn-primary">Simpan</button>
+                </div>
+            </form>
 
         </section>
     </div>

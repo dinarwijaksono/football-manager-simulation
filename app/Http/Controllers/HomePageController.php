@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Profile;
 use Illuminate\Http\Request;
 
 class HomePageController extends Controller
@@ -19,6 +20,22 @@ class HomePageController extends Controller
     public function createProfile()
     {
         return view('home-page.create-profile');
+    }
+
+    public function storeProfile(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|min:4'
+        ]);
+
+        $profile = Profile::create([
+            'name' => $request->name,
+            'club_id' => NULL
+        ]);
+
+        session()->put('profile-id', $profile->id);
+
+        return redirect('/select-club');
     }
 
     public function selectClub()
