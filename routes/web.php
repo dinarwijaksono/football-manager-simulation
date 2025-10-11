@@ -10,6 +10,7 @@ Route::get('/', [HomePageController::class, 'index'])->middleware(OnlyGuest::cla
 Route::get('/setting', [HomePageController::class, 'setting'])->middleware(OnlyGuest::class);
 Route::get('/create-profile', [HomePageController::class, 'createProfile'])->middleware(OnlyGuest::class);
 Route::post('/store-profile', [HomePageController::class, 'storeProfile'])->middleware(OnlyGuest::class);
+Route::delete('/delete-session', [HomePageController::class, 'deleteSession'])->middleware(OnlySelectProfile::class);
 Route::get('/select-club', [HomePageController::class, 'selectClub'])->middleware(OnlySelectProfile::class);
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(OnlySelectProfile::class);

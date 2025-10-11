@@ -14,11 +14,15 @@
     <div class="flex justify-center pt-5">
         <section class="w-10/12">
 
-            <div class="flex justify-between p-2">
-                <h3 class="font-semibold">Pilih Club untuk dilatih</h3>
+            <form action="/delete-session" method="post">
+                @csrf @method('delete')
 
-                <button type="button" class="btn btn-xs btn-warning">Kembali ke home</button>
-            </div>
+                <div class="flex justify-between p-2">
+                    <h3 class="font-semibold">Pilih Club untuk dilatih {{ session()->get('profile-id') }}</h3>
+
+                    <button type="submit" class="btn btn-xs btn-warning">Kembali ke home</button>
+                </div>
+            </form>
 
             @livewire('setting.club-template-list')
 

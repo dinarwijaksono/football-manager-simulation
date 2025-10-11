@@ -38,6 +38,13 @@ class HomePageController extends Controller
         return redirect('/select-club');
     }
 
+    public function deleteSession(Request $request)
+    {
+        $request->session()->forget('profile-id');
+
+        return back();
+    }
+
     public function selectClub()
     {
         return view('home-page.select-club');
