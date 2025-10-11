@@ -2,11 +2,13 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomePageController;
+use App\Http\Middleware\OnlyGuest;
+use App\Http\Middleware\OnlySelectProfile;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [HomePageController::class, 'index']);
-Route::get('/setting', [HomePageController::class, 'setting']);
-Route::get('/create-profile', [HomePageController::class, 'createProfile']);
-Route::get('/select-club', [HomePageController::class, 'selectClub']);
+Route::get('/', [HomePageController::class, 'index'])->middleware(OnlyGuest::class);
+Route::get('/setting', [HomePageController::class, 'setting'])->middleware(OnlyGuest::class);
+Route::get('/create-profile', [HomePageController::class, 'createProfile'])->middleware(OnlyGuest::class);
+Route::get('/select-club', [HomePageController::class, 'selectClub'])->middleware(OnlySelectProfile::class);
 
-Route::get('/dashboard', [DashboardController::class, 'index']);
+Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(OnlySelectProfile::class);
