@@ -21,8 +21,8 @@
             @livewire('setting.club-template-list')
 
             <div class="flex justify-end p-2 gap-2">
-                <a href="/" class="btn btn-sm btn-primary">Pilih tanpa pekerjaan</a>
-                <a href="/" class="btn btn-sm btn-error">Kembali</a>
+                <a href="/create-profile" class="btn btn-sm btn-error">Kembali</a>
+                <a href="/dashboard" class="btn btn-sm btn-primary">Pilih tanpa pekerjaan</a>
             </div>
 
         </section>

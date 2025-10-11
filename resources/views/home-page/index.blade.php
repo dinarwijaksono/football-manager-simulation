@@ -15,7 +15,7 @@
         <section class="w-5/12 border border-base-200 bg-base-100 py-2 px-4 rounded shadow">
 
             <button class="btn btn-sm btn-primary w-full mb-3">Lanjutkan Permainan</button>
-            <a href="/select-club" class="btn btn-sm btn-primary w-full mb-4">Permainan Baru</a>
+            <a href="/create-profile" class="btn btn-sm btn-primary w-full mb-4">Permainan Baru</a>
             <a href="/setting" class="btn btn-sm btn-secondary w-full mb-3">Pengaturan</a>
 
         </section>

@@ -16,6 +16,11 @@ class HomePageController extends Controller
         return view('home-page.setting');
     }
 
+    public function createProfile()
+    {
+        return view('home-page.create-profile');
+    }
+
     public function selectClub()
     {
         return view('home-page.select-club');
