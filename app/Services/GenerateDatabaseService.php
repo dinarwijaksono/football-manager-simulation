@@ -17,7 +17,7 @@ class GenerateDatabaseService
                 'country' => 'indonesia',
                 'name' => 'Indonesia Super',
                 'level' => 1,
-                'number_of_club' => 10,
+                'number_of_club' => 8,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
             ],
@@ -26,7 +26,7 @@ class GenerateDatabaseService
                 'country' => 'indonesia',
                 'name' => 'Indonesia Liga 2',
                 'level' => 2,
-                'number_of_club' => 16,
+                'number_of_club' => 10,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
             ],
@@ -35,7 +35,7 @@ class GenerateDatabaseService
                 'country' => 'jepang',
                 'name' => 'Jepang 1',
                 'level' => 1,
-                'number_of_club' => 10,
+                'number_of_club' => 8,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
             ],
@@ -44,7 +44,7 @@ class GenerateDatabaseService
                 'country' => 'jepang',
                 'name' => 'Jepang 2',
                 'level' => 2,
-                'number_of_club' => 16,
+                'number_of_club' => 10,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
             ]

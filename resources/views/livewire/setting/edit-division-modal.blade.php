@@ -15,7 +15,10 @@
 
         <fieldset class="fieldset mb-4">
             <legend class="fieldset-legend">Total klub</legend>
-            <input type="number" wire:model="numberOfClub" class="input w-full" placeholder="Type here" />
+            <select type="number" wire:model="numberOfClub" class="select w-full">
+                <option value="8">8</option>
+                <option value="10">10</option>
+            </select>
             @error('numberOfClub')
                 <p class="label text-sm text-error italic">{{ $message }}</p>
             @enderror
