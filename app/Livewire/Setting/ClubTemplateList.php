@@ -33,6 +33,11 @@ class ClubTemplateList extends Component
         ];
     }
 
+    public function openModalEditClub(int $id)
+    {
+        $this->dispatch('set-seen', id: $id)->to(EditClubModal::class);
+    }
+
     public function render()
     {
         return view('livewire.setting.club-template-list');

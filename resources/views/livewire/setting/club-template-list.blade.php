@@ -24,7 +24,8 @@
                                     <td class="w-auto">{{ $club->name }}</td>
                                     <td class="w-3/12 text-center">{{ $club->division_name }}</td>
                                     <td class="w-1/12">
-                                        <button class="btn btn-xs btn-primary w-full">Edit</button>
+                                        <button type="button" wire:click="openModalEditClub('{{ $club->id }}')"
+                                            class="btn btn-xs btn-primary w-full">Edit</button>
                                     </td>
                                 </tr>
                             @endforeach

@@ -25,6 +25,8 @@
 
             @livewire('setting.club-template-list')
 
+            @livewire('setting.edit-club-modal')
+
             <div class="flex justify-end p-2">
                 <a href="/" class="btn btn-sm btn-error">Kembali</a>
             </div>
