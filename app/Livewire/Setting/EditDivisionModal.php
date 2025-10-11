@@ -2,16 +2,26 @@
 
 namespace App\Livewire\Setting;
 
+use App\Models\ClubTemplate;
 use App\Models\DivisionTemplate;
+use App\Services\GenerateDatabaseService;
+use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class EditDivisionModal extends Component
 {
+    protected $generateDatabaseService;
+
     public $isHidden = true;
     public $id;
 
     public $name;
     public $numberOfClub;
+
+    public function boot()
+    {
+        $this->generateDatabaseService = app()->make(GenerateDatabaseService::class);
+    }
 
     public function getListeners()
     {
@@ -33,14 +43,27 @@ class EditDivisionModal extends Component
     {
         $this->validate();
 
-        DivisionTemplate::where('id', $this->id)
-            ->update([
-                'name' => $this->name,
-                'number_of_club' => $this->numberOfClub
-            ]);
+        try {
+            DB::beginTransaction();
 
-        $this->dispatch('update-success');
-        $this->reset(['id', 'name', 'numberOfClub']);
+            DivisionTemplate::where('id', $this->id)
+                ->update([
+                    'name' => $this->name,
+                    'number_of_club' => $this->numberOfClub
+                ]);
+
+            ClubTemplate::where('division_template_id', $this->id)->delete();
+            $this->generateDatabaseService->generateClub($this->id);
+
+            $this->dispatch('update-success');
+            $this->dispatch('refresh')->to(ClubTemplateList::class);
+
+            $this->reset(['id', 'name', 'numberOfClub']);
+
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+        }
     }
 
     public function setHidden()

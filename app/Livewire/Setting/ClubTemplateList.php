@@ -13,8 +13,15 @@ class ClubTemplateList extends Component
     {
         $this->listClub = DB::table('club_templates')
             ->join('division_templates', 'division_templates.id', '=', 'club_templates.division_template_id')
-            ->select('club_templates.*', 'division_templates.name as division_name')
+            ->select(
+                'club_templates.*',
+                'club_templates.name as club_name',
+                'division_templates.id as division_id',
+                'division_templates.name as division_name'
+            )
             ->get()
+            ->sortBy('club_name')
+            ->sortBy('division_id')
             ->groupBy('division_name')
             ->toArray();
     }
