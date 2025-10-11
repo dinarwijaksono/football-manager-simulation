@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Component;
 
+use App\Livewire\Setting\ClubTemplateList;
 use App\Livewire\Setting\DivisionTemplateList;
 use App\Models\DivisionTemplate;
 use App\Services\GenerateDatabaseService;
@@ -35,6 +36,7 @@ class ButtonGenerateDatabase extends Component
             }
 
             $this->dispatch('generate-success');
+            $this->dispatch('refresh')->to(ClubTemplateList::class);
             $this->dispatch('refresh')->to(DivisionTemplateList::class);
 
             DB::commit();
