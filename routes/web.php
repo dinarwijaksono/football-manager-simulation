@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ClubController;
+use App\Http\Controllers\CompetitionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomePageController;
 use App\Http\Controllers\ProfileController;
@@ -33,3 +34,7 @@ Route::get('/profile', [ProfileController::class, 'detailProfile'])->middleware(
 // Club
 Route::get('/club/detail-club/{clubId}', [ClubController::class, 'detailClub'])->middleware(OnlySelectProfile::class);
 Route::get('/club/detail-club/{clubId}/timetable', [ClubController::class, 'timetable'])->middleware(OnlySelectProfile::class);
+
+// Competition
+Route::get('/competition', [CompetitionController::class, 'competition'])->middleware(OnlySelectProfile::class);
+Route::get('/competition/detail-competition/{competitionId}', [CompetitionController::class, 'detailCompetition'])->middleware(OnlySelectProfile::class);
