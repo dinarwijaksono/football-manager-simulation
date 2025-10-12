@@ -2,15 +2,15 @@
 
 @section('main-section')
     <section>
-        <div class="mb-2 bg-base-100 card px-4 py-2">
+        <div class="mb-3 bg-base-100 card px-4 py-2">
             <div class="">
                 <h3 class="text-info font-semibold mb-2">Premier league</h3>
             </div>
 
             <ul class="menu menu-xs menu-horizontal rounded-box">
-                <li><a href="/competition/detail-competition/2" class="underline">Info</a></li>
-                <li><a href="/club/detail-club/2">Klasemen</a></li>
-                <li><a href="/club/detail-club/2/timetable">Jadwal</a></li>
+                <li><a href="/competition/detail-competition/2">Info</a></li>
+                <li><a href="/competition/standing/2">Klasemen</a></li>
+                <li><a>Jadwal</a></li>
                 <li><a>Sejarah</a></li>
             </ul>
         </div>

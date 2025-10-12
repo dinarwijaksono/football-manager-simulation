@@ -15,4 +15,9 @@ class CompetitionController extends Controller
     {
         return view('competition.detail-competition');
     }
+
+    public function standing(int $competitionId)
+    {
+        return view('competition.standing');
+    }
 }

@@ -38,3 +38,4 @@ Route::get('/club/detail-club/{clubId}/timetable', [ClubController::class, 'time
 // Competition
 Route::get('/competition', [CompetitionController::class, 'competition'])->middleware(OnlySelectProfile::class);
 Route::get('/competition/detail-competition/{competitionId}', [CompetitionController::class, 'detailCompetition'])->middleware(OnlySelectProfile::class);
+Route::get('/competition/standing/{competitionId}', [CompetitionController::class, 'standing'])->middleware(OnlySelectProfile::class);
