@@ -10,4 +10,9 @@ class ClubController extends Controller
     {
         return view('club.detail-club');
     }
+
+    public function timetable(int $clubId)
+    {
+        return view('club.timetable-club');
+    }
 }

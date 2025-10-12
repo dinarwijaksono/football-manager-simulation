@@ -4,13 +4,13 @@
     <section>
         <div class="mb-2">
             <ul class="menu menu-xs menu-horizontal bg-base-100 rounded-box">
-                <li><a href="/club/detail-club/2" class="underline">Info</a></li>
-                <li><a>Jadwal</a></li>
+                <li><a href="/club/detail-club/2" class="underline">Arsenal</a></li>
+                <li><a href="/club/detail-club/2/timetable">Jadwal</a></li>
                 <li><a>Sejarah</a></li>
             </ul>
         </div>
 
-        <div class="card w-full bg-base-100 shadow-sm py-2 px-4">
+        <div class="card w-full bg-base-100 shadow-sm p-4">
 
             <h3 class="text-info font-semibold mb-4">Rincian</h3>
 

@@ -32,3 +32,4 @@ Route::get('/profile', [ProfileController::class, 'detailProfile'])->middleware(
 
 // Club
 Route::get('/club/detail-club/{clubId}', [ClubController::class, 'detailClub'])->middleware(OnlySelectProfile::class);
+Route::get('/club/detail-club/{clubId}/timetable', [ClubController::class, 'timetable'])->middleware(OnlySelectProfile::class);
