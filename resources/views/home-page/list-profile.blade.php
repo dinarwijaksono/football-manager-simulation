@@ -46,9 +46,9 @@
                             </div>
 
                             <div class="w-1/12">
-                                <form method="post">
+                                <form action="/continue-game/{{ $profile->id }}" method="post">
                                     @csrf
-                                    <button class="btn btn-xs btn-primary w-full">Lanjutkan</button>
+                                    <button type="submit" class="btn btn-xs btn-primary w-full">Lanjutkan</button>
                                 </form>
                             </div>
                         </div>

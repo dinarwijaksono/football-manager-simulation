@@ -57,4 +57,11 @@ class HomePageController extends Controller
 
         return view('home-page.list-profile', $data);
     }
+
+    public function continueGame(int $profileId)
+    {
+        session()->put('profile-id', $profileId);
+
+        return redirect('/dashboard');
+    }
 }
