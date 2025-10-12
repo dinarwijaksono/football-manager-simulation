@@ -23,3 +23,4 @@ Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(Only
 
 // timetable
 Route::get('/timetable', [TimetableController::class, 'index'])->middleware(OnlySelectProfile::class);
+Route::get('/timetable/match-result/{id}', [TimetableController::class, 'matchResult'])->middleware(OnlySelectProfile::class);

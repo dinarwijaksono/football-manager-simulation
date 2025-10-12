@@ -10,4 +10,9 @@ class TimetableController extends Controller
     {
         return view('timetable.timetable');
     }
+
+    public function matchResult($id)
+    {
+        return view('timetable.match-result');
+    }
 }

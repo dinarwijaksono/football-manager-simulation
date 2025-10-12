@@ -19,7 +19,8 @@
                                         <td class="w-1/12">3</td>
                                         <td class="w-1/12">2</td>
                                         <td class="w-2/12"><a>Manchester United</a></td>
-                                        <td class="w-1/12"><a class="text-primary w-full">Detail</a></td>
+                                        <td class="w-1/12"><a href="/timetable/match-result/1"
+                                                class="text-primary w-full">Detail</a></td>
                                     </tr>
                                 @endfor
                             </tbody>
