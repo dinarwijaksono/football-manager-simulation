@@ -49,4 +49,12 @@ class HomePageController extends Controller
     {
         return view('home-page.select-club');
     }
+
+    public function listProfile()
+    {
+        $data['listProfile'] = Profile::get()
+            ->sortByDesc('created_at');
+
+        return view('home-page.list-profile', $data);
+    }
 }

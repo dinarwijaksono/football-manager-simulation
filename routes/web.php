@@ -12,5 +12,6 @@ Route::get('/create-profile', [HomePageController::class, 'createProfile'])->mid
 Route::post('/store-profile', [HomePageController::class, 'storeProfile'])->middleware(OnlyGuest::class);
 Route::delete('/delete-session', [HomePageController::class, 'deleteSession'])->middleware(OnlySelectProfile::class);
 Route::get('/select-club', [HomePageController::class, 'selectClub'])->middleware(OnlySelectProfile::class);
+Route::get('/list-profile', [HomePageController::class, 'listProfile'])->middleware(OnlyGuest::class);
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(OnlySelectProfile::class);
