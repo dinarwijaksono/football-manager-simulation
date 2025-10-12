@@ -39,9 +39,9 @@
 
                         <div class="mt-2 flex justify-end gap-2">
                             <div class="w-1/12">
-                                <form method="post">
-                                    @csrf
-                                    <button class="btn btn-xs btn-error w-full">Hapus</button>
+                                <form action="/delete-profile/{{ $profile->id }}" method="post">
+                                    @csrf @method('delete')
+                                    <button type="submit" class="btn btn-xs btn-error w-full">Hapus</button>
                                 </form>
                             </div>
 

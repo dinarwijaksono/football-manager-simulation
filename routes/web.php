@@ -14,5 +14,6 @@ Route::delete('/delete-session', [HomePageController::class, 'deleteSession'])->
 Route::get('/select-club', [HomePageController::class, 'selectClub'])->middleware(OnlySelectProfile::class);
 Route::get('/list-profile', [HomePageController::class, 'listProfile'])->middleware(OnlyGuest::class);
 Route::post('/continue-game/{profileId}', [HomePageController::class, 'continueGame'])->middleware(OnlyGuest::class);
+Route::delete('/delete-profile/{profileId}', [HomePageController::class, 'deleteProfile'])->middleware(OnlyGuest::class);
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(OnlySelectProfile::class);

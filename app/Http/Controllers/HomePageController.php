@@ -64,4 +64,13 @@ class HomePageController extends Controller
 
         return redirect('/dashboard');
     }
+
+    public function deleteProfile(int $profileId)
+    {
+        session()->forget('profile-id');
+
+        Profile::where('id', $profileId)->delete();
+
+        return redirect('/list-profile');
+    }
 }
