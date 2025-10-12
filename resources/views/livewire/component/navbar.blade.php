@@ -5,7 +5,7 @@
 
     <div class="navbar-center flex justify-end w-8/12">
         <ul class="menu menu-horizontal px-1">
-            <li><a>1 September 2025</a></li>
+            <li class="px-2">1 September 2025</li>
         </ul>
     </div>
 

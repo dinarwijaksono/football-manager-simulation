@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomePageController;
+use App\Http\Controllers\TimetableController;
 use App\Http\Middleware\OnlyGuest;
 use App\Http\Middleware\OnlySelectProfile;
 use Illuminate\Support\Facades\Route;
 
+// HomePage
 Route::get('/', [HomePageController::class, 'index'])->middleware(OnlyGuest::class);
 Route::get('/setting', [HomePageController::class, 'setting'])->middleware(OnlyGuest::class);
 Route::get('/create-profile', [HomePageController::class, 'createProfile'])->middleware(OnlyGuest::class);
@@ -16,4 +18,8 @@ Route::get('/list-profile', [HomePageController::class, 'listProfile'])->middlew
 Route::post('/continue-game/{profileId}', [HomePageController::class, 'continueGame'])->middleware(OnlyGuest::class);
 Route::delete('/delete-profile/{profileId}', [HomePageController::class, 'deleteProfile'])->middleware(OnlyGuest::class);
 
+// Dashboard
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(OnlySelectProfile::class);
+
+// timetable
+Route::get('/timetable', [TimetableController::class, 'index'])->middleware(OnlySelectProfile::class);
