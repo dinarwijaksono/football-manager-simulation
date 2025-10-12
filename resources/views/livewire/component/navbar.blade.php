@@ -4,12 +4,13 @@
     </div>
 
     <div class="navbar-center flex justify-end w-8/12">
-        <ul class="menu menu-horizontal px-1">
-            <li class="px-2">1 September 2025</li>
+        <ul class="menu menu-horizontal px-1 items-center">
+            <li class="px-2 text-slate-400"><a href="/profile">{{ $profileName }}</a></li>
+            <li class="px-2">{{ $currentDate }}</li>
         </ul>
     </div>
 
     <div class="navbar-end w-1/12">
-        <a class="btn btn-sm btn-primary w-full">Selanjutnya</a>
+        <a class="btn btn-xs btn-primary w-full">Selanjutnya</a>
     </div>
 </nav>

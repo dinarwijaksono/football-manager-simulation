@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomePageController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TimetableController;
 use App\Http\Middleware\OnlyGuest;
 use App\Http\Middleware\OnlySelectProfile;
@@ -24,3 +25,6 @@ Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(Only
 // timetable
 Route::get('/timetable', [TimetableController::class, 'index'])->middleware(OnlySelectProfile::class);
 Route::get('/timetable/match-result/{id}', [TimetableController::class, 'matchResult'])->middleware(OnlySelectProfile::class);
+
+// profile
+Route::get('/profile', [ProfileController::class, 'detailProfile'])->middleware(OnlySelectProfile::class);
