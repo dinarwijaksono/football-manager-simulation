@@ -18,7 +18,7 @@
                                         <td class="w-2/12 text-emerald-400"><a>Arsenal</a></td>
                                         <td class="w-1/12">3</td>
                                         <td class="w-1/12">2</td>
-                                        <td class="w-2/12"><a>Manchester United</a></td>
+                                        <td class="w-2/12"><a href="/club/detail-club/1">Manchester United</a></td>
                                         <td class="w-1/12"><a href="/timetable/match-result/1"
                                                 class="text-primary w-full">Detail</a></td>
                                     </tr>

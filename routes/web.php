@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ClubController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomePageController;
 use App\Http\Controllers\ProfileController;
@@ -28,3 +29,6 @@ Route::get('/timetable/match-result/{id}', [TimetableController::class, 'matchRe
 
 // profile
 Route::get('/profile', [ProfileController::class, 'detailProfile'])->middleware(OnlySelectProfile::class);
+
+// Club
+Route::get('/club/detail-club/{clubId}', [ClubController::class, 'detailClub'])->middleware(OnlySelectProfile::class);
