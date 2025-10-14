@@ -1,0 +1,114 @@
+@startuml
+
+entity "division_template" {
+  *id : bigint [PK]
+  country_id : varchar(10)
+  country : varchar(100)
+  name : varchar(100)
+  level : integer
+  number_of_club : integer
+  number_of_promotion : integer
+  number_of_degradation : integer
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity "club_template" {
+  *id : bigint [PK]
+  *division_template_id : integer [FK -> division_template.id]
+  name : varchar(100)
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity "profile" {
+  *id : bigint [PK]
+  *club_job_id : biginteger [FK -> club.id]
+  name : varchar(100)
+  birt_date : datetime
+  current_date : biginteger
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity "division" {
+  *id : bigint [PK]
+  *profile_id : biginteger [FK -> profile.id]
+  name : varchar
+  country : varchar
+  level : integer
+  number_of_promotion : integer
+  number_of_degradation : integer
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity "club" {
+  *id : bigint [PK]
+  *profile_id : biginteger [FK -> profile.id]
+  *division_id : biginteger [FK -> division.id]
+  name : varchar(100)
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity "standings" {
+  *id : bigint [PK]
+  *profile_id : biginteger [FK -> profile.id]
+  *division_id : biginteger [FK -> division.id]
+  *club_id : biginteger [FK -> club.id]
+  season : integer
+  rangking : integer
+  played : int
+  wins : int
+  draws : int
+  losses : int
+  goals_for : int
+  goals_against : int
+  points : int
+  updated_at : datetime
+}
+
+entity "competition_result" {
+  *id : bigint [PK]
+  *profile_id : biginteger [FK -> profile.id]
+  *division_id : biginteger [FK -> division.id]
+  season : integer
+  club_id : biginteger [FK -> club.id]
+  rangking : integer
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity "match" {
+  *id : bigint [PK]
+  *profile_id : biginteger [FK -> profile.id]
+  *division_id : biginteger [FK -> division.id]
+  season : integer
+  *home_club_id : bigint [FK -> club.id]
+  *away_club_id : bigint [FK -> club.id]
+  match_date : datetime
+  home_score : int
+  away_score : int
+  status : enum('scheduled','finished')
+  created_at : datetime
+  updated_at : datetime
+}
+
+' ========================
+' RELATIONSHIPS
+' ========================
+division_template ||--o{ club_template
+profile ||--o{ club
+profile ||--o{ division
+profile ||--o{ match
+profile ||--o{ competition_result
+division ||--o{ club
+division ||--o{ match
+division }o--o{ competition_result
+club ||--o{ match
+club }o--o{ competition_result
+standings }o--o{ division
+standings }o--o{ club
+
+@enduml
