@@ -15,4 +15,9 @@ class ClubController extends Controller
     {
         return view('club.timetable-club');
     }
+
+    public function history(int $clubId)
+    {
+        return view('club.club-history');
+    }
 }

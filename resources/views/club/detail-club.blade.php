@@ -6,7 +6,7 @@
             <ul class="menu menu-xs menu-horizontal bg-base-100 rounded-box">
                 <li><a href="/club/detail-club/2" class="underline">Arsenal</a></li>
                 <li><a href="/club/detail-club/2/timetable">Jadwal</a></li>
-                <li><a>Sejarah</a></li>
+                <li><a href="/club/history/1">Sejarah</a></li>
             </ul>
         </div>
 
