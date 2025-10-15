@@ -33,7 +33,7 @@ class GenerateDatabaseServiceTest extends TestCase
 
         $division = DivisionTemplate::first();
 
-        $response = $this->generateDatabaseService->generateClub($division->id);
+        $this->generateDatabaseService->generateClub($division->id);
 
         $this->assertDatabaseCount('club_templates', $division->number_of_club);
     }

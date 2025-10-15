@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('name', 100);
             $table->integer('level');
             $table->integer('number_of_club');
+            $table->integer('number_of_promotion');
+            $table->integer('number_of_degradation');
             $table->timestamps();
         });
     }

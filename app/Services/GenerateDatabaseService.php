@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\ClubTemplate;
 use App\Models\DivisionTemplate;
+use App\Repository\DivisionRepository;
 use Illuminate\Support\Carbon;
 use Transliterator;
 
@@ -11,44 +12,7 @@ class GenerateDatabaseService
 {
     public function createDivisions()
     {
-        $data = [
-            [
-                'country_id' => 'id_ID',
-                'country' => 'indonesia',
-                'name' => 'Indonesia Super',
-                'level' => 1,
-                'number_of_club' => 8,
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
-            ],
-            [
-                'country_id' => 'id_ID',
-                'country' => 'indonesia',
-                'name' => 'Indonesia Liga 2',
-                'level' => 2,
-                'number_of_club' => 10,
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
-            ],
-            [
-                'country_id' => 'ja_JP',
-                'country' => 'jepang',
-                'name' => 'Jepang 1',
-                'level' => 1,
-                'number_of_club' => 8,
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
-            ],
-            [
-                'country_id' => 'ja_JP',
-                'country' => 'jepang',
-                'name' => 'Jepang 2',
-                'level' => 2,
-                'number_of_club' => 10,
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
-            ]
-        ];
+        $data = DivisionRepository::getDivisionTemplate();
 
         DivisionTemplate::insert($data);
 
