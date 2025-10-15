@@ -29,7 +29,7 @@ Route::get('/timetable', [TimetableController::class, 'index'])->middleware(Only
 Route::get('/timetable/match-result/{id}', [TimetableController::class, 'matchResult'])->middleware(OnlySelectProfile::class);
 
 // profile
-Route::get('/profile', [ProfileController::class, 'detailProfile'])->middleware(OnlySelectProfile::class);
+Route::get('/profile', [ProfileController::class, 'profileDetail'])->middleware(OnlySelectProfile::class);
 
 // Club
 Route::get('/club/detail-club/{clubId}', [ClubController::class, 'detailClub'])->middleware(OnlySelectProfile::class);

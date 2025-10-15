@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Profile;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class HomePageController extends Controller
@@ -25,12 +26,15 @@ class HomePageController extends Controller
     public function storeProfile(Request $request)
     {
         $request->validate([
-            'name' => 'required|min:4'
+            'name' => 'required|min:4',
+            'birt_date' => 'required'
         ]);
 
         $profile = Profile::create([
             'name' => $request->name,
-            'club_id' => NULL
+            'club_job_id' => NULL,
+            'birt_date' => Carbon::make($request->birt_date),
+            'current_date' => mktime(0, 0, 0, 1, 1, 2000)
         ]);
 
         session()->put('profile-id', $profile->id);
@@ -38,11 +42,11 @@ class HomePageController extends Controller
         return redirect('/select-club');
     }
 
-    public function deleteSession(Request $request)
+    public function deleteSession()
     {
-        $request->session()->forget('profile-id');
+        session()->forget('profile-id');
 
-        return back();
+        return redirect('/');
     }
 
     public function selectClub()

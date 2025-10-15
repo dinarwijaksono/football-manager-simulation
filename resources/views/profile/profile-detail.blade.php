@@ -15,7 +15,7 @@
                     <tr>
                         <td class="w-2/12">Lahir</td>
                         <td class="w-1/12 text-center">:</td>
-                        <td class="w-auto">10 November 1998 (27 Tahun)</td>
+                        <td class="w-auto">{{ date('j F Y', strtotime($birtDate)) }} ({{ $age }} Tahun)</td>
                     </tr>
                 </table>
 

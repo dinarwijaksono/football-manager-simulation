@@ -13,8 +13,10 @@ return new class extends Migration
     {
         Schema::create('profiles', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('club_job_id')->nullable();
             $table->string('name', 100);
-            $table->foreignId('club_id')->nullable();
+            $table->date('birt_date');
+            $table->bigInteger('current_date');
             $table->timestamps();
         });
     }

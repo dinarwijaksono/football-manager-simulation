@@ -3,16 +3,22 @@
 namespace App\Http\Controllers;
 
 use App\Models\Profile;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class ProfileController extends Controller
 {
-    public function detailProfile()
+    public function profileDetail()
     {
         $profile = Profile::where('id', session()->get('profile-id'))->first();
 
-        $data['name'] = $profile->name;
+        $age = Carbon::create($profile->birt_date)
+            ->diffInYears(Carbon::createFromTimestamp($profile->current_date));
 
-        return view('profile.detail-profile', $data);
+        $data['name'] = $profile->name;
+        $data['birtDate'] = $profile->birt_date;
+        $data['age'] = floor($age);
+
+        return view('profile.profile-detail', $data);
     }
 }

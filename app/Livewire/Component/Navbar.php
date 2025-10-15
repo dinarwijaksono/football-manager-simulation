@@ -15,7 +15,7 @@ class Navbar extends Component
         $profile = Profile::where('id', session()->get('profile-id'))->first();
 
         $this->profileName = $profile->name;
-        $this->currentDate = date('d F');
+        $this->currentDate = date('j F', $profile->current_date);
     }
 
     public function render()

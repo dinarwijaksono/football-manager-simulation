@@ -28,9 +28,20 @@
                             <legend class="fieldset-legend">Nama</legend>
                             <input type="text" name="name"
                                 class="input w-full ring-0 outline-0 focus:outline-none focus:ring-0 focus:shadow-none"
-                                placeholder="Type here" autocomplete="off" autofocus />
+                                placeholder="Type here" autocomplete="off" autofocus value="{{ old('name') }}" />
 
                             @error('name')
+                                <p class="label text-error text-md italic">{{ $message }}</p>
+                            @enderror
+                        </fieldset>
+
+                        <fieldset class="fieldset mb-3">
+                            <legend class="fieldset-legend">Tanggal Lahir</legend>
+                            <input type="date" name="birt_date"
+                                class="input w-full ring-0 outline-0 focus:outline-none focus:ring-0 focus:shadow-none"
+                                placeholder="Type here" autocomplete="off" autofocus />
+
+                            @error('birt_date')
                                 <p class="label text-error text-md italic">{{ $message }}</p>
                             @enderror
                         </fieldset>
