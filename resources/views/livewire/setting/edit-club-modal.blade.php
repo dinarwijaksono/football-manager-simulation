@@ -13,14 +13,6 @@
             @enderror
         </fieldset>
 
-        <fieldset class="fieldset mb-4">
-            <legend class="fieldset-legend">Total Pemain</legend>
-            <input type="number" wire:model="numberOfPlayer" class="input w-full" placeholder="Type here" />
-            @error('numberOfClub')
-                <p class="label text-sm text-error italic">{{ $message }}</p>
-            @enderror
-        </fieldset>
-
         <div class="flex justify-end gap-2">
             <button type="button" wire:click="setHidden" class="btn btn-sm btn-error">Batal</button>
 

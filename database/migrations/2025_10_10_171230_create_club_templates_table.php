@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('division_template_id');
             $table->string('name', 100);
-            $table->integer('number_of_player');
             $table->timestamps();
         });
     }

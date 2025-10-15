@@ -15,7 +15,6 @@ class EditClubModal extends Component
     public $id;
 
     public $name;
-    public $numberOfPlayer;
 
     public function getListeners()
     {
@@ -28,8 +27,7 @@ class EditClubModal extends Component
     public function getRules()
     {
         return [
-            'name' => 'required',
-            'numberOfPlayer' => 'required|numeric|min:23|max:35'
+            'name' => 'required'
         ];
     }
 
@@ -43,7 +41,6 @@ class EditClubModal extends Component
             ClubTemplate::where('id', $this->id)
                 ->update([
                     'name' => $this->name,
-                    'number_of_player' => $this->numberOfPlayer
                 ]);
 
             $this->dispatch('update-success');
@@ -80,7 +77,6 @@ class EditClubModal extends Component
 
         $this->id = $id;
         $this->name = $club->name;
-        $this->numberOfPlayer = $club->number_of_player;
     }
 
     public function render()
