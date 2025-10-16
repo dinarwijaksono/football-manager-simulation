@@ -10,9 +10,43 @@ use Database\Seeders\ClubTemplateSeeder;
 use Database\Seeders\DivisionTemplateSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class CloneDataServiceTest extends TestCase
 {
+    public function test_clone_data_clones_division_and_club_and_commits_transaction()
+    {
+        // Arrange: seed division and club templates
+        $this->seed(DivisionTemplateSeeder::class);
+        $this->seed(ClubTemplateSeeder::class);
+
+        $profileId = 789;
+        $service = new CloneDataService();
+
+        // Act: call cloneData
+        $service->cloneData($profileId);
+
+        // Assert: division data exists
+        $template = DivisionTemplate::first();
+        $this->assertDatabaseHas('divisions', [
+            'profile_id' => $profileId,
+            'name' => $template->name,
+            'country_id' => $template->country_id,
+            'country' => $template->country,
+            'level' => $template->level,
+            'number_of_promotion' => $template->number_of_promotion,
+            'number_of_degradation' => $template->number_of_degradation,
+        ]);
+
+        // Assert: club data exists
+        $clubTemplate = ClubTemplate::first();
+        $this->assertDatabaseHas('clubs', [
+            'profile_id' => $profileId,
+            'name' => $clubTemplate->name
+        ]);
+    }
+
     public function test_clone_division_copies_data_from_template()
     {
         // Arrange: buat data template

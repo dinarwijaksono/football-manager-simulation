@@ -7,9 +7,28 @@ use App\Models\Division;
 use App\Models\DivisionTemplate;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class CloneDataService
 {
+    public function cloneData(int $profileId)
+    {
+        try {
+            DB::beginTransaction();
+
+            self::cloneDivision($profileId);
+            self::cloneClub($profileId);
+
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+
+            Log::error('clone data failed', [
+                'message' => $th->getMessage()
+            ]);
+        }
+    }
+
     public function cloneDivision(int $profileId)
     {
         $data = [];
