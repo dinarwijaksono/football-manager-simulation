@@ -2,9 +2,11 @@
 
 namespace Tests\Feature\Service;
 
+use App\Models\ClubTemplate;
 use App\Models\Division;
 use App\Models\DivisionTemplate;
 use App\Services\CloneDataService;
+use Database\Seeders\ClubTemplateSeeder;
 use Database\Seeders\DivisionTemplateSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -32,6 +34,30 @@ class CloneDataServiceTest extends TestCase
             'level' => $template->level,
             'number_of_promotion' => $template->number_of_promotion,
             'number_of_degradation' => $template->number_of_degradation,
+        ]);
+    }
+
+    public function test_clone_club_copies_data_from_template()
+    {
+        // Arrange: seed division and club templates
+        $this->seed(DivisionTemplateSeeder::class);
+        $this->seed(ClubTemplateSeeder::class);
+
+        $profileId = 456;
+
+        $clubTemplate = ClubTemplate::first();
+
+        // Act: clone division
+        $service = new CloneDataService();
+        $service->cloneDivision($profileId);
+
+        // Act: clone club data
+        $service->cloneClub($profileId);
+
+        // Assert: data sudah masuk ke tabel clubs
+        $this->assertDatabaseHas('clubs', [
+            'profile_id' => $profileId,
+            'name' => $clubTemplate->name
         ]);
     }
 }
