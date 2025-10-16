@@ -3,11 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Profile;
+use App\Services\CloneDataService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class HomePageController extends Controller
 {
+    protected $cloneDataService;
+
+    public function __construct(CloneDataService $cloneDataService)
+    {
+        $this->cloneDataService = $cloneDataService;
+    }
+
     public function index()
     {
         return view('home-page.index');
@@ -37,8 +45,9 @@ class HomePageController extends Controller
             'current_date' => mktime(0, 0, 0, 1, 1, 2000)
         ]);
 
-        session()->put('profile-id', $profile->id);
+        $this->cloneDataService->cloneData($profile->id);
 
+        session()->put('profile-id', $profile->id);
         return redirect('/select-club');
     }
 
