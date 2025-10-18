@@ -5,9 +5,11 @@ namespace Tests\Feature\Service;
 use App\Models\ClubTemplate;
 use App\Models\Division;
 use App\Models\DivisionTemplate;
+use App\Models\Profile;
 use App\Services\CloneDataService;
 use Database\Seeders\ClubTemplateSeeder;
 use Database\Seeders\DivisionTemplateSeeder;
+use Database\Seeders\ProfileSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 use Illuminate\Support\Facades\DB;
@@ -20,8 +22,9 @@ class CloneDataServiceTest extends TestCase
         // Arrange: seed division and club templates
         $this->seed(DivisionTemplateSeeder::class);
         $this->seed(ClubTemplateSeeder::class);
+        $this->seed(ProfileSeeder::class);
 
-        $profileId = 789;
+        $profileId = Profile::first()->id;
         $service = new CloneDataService();
 
         // Act: call cloneData
@@ -51,8 +54,9 @@ class CloneDataServiceTest extends TestCase
     {
         // Arrange: buat data template
         $this->seed(DivisionTemplateSeeder::class);
+        $this->seed(ProfileSeeder::class);
 
-        $profileId = 123;
+        $profileId = Profile::first()->id;
 
         // Act: clone data
         $service = new CloneDataService();
@@ -76,8 +80,9 @@ class CloneDataServiceTest extends TestCase
         // Arrange: seed division and club templates
         $this->seed(DivisionTemplateSeeder::class);
         $this->seed(ClubTemplateSeeder::class);
+        $this->seed(ProfileSeeder::class);
 
-        $profileId = 456;
+        $profileId = Profile::first()->id;
 
         $clubTemplate = ClubTemplate::first();
 

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('clubs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('profile_id');
+            $table->foreignId('profile_id')->constrained('profiles')->onDelete('cascade');;
             $table->foreignId('division_id');
             $table->string('name', 100);
             $table->timestamps();

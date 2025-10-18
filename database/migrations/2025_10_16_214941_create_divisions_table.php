@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('divisions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('profile_id');
+            $table->foreignId('profile_id')->constrained('profiles')->onDelete('cascade');
             $table->string('name', 100);
             $table->string('country_id', 10);
             $table->string('country', 100);
