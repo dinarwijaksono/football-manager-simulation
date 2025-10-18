@@ -3,6 +3,7 @@
 namespace Tests\Feature\Livewire\Component;
 
 use App\Livewire\Component\ButtonGenerateDatabase;
+use App\Repository\DivisionRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Livewire\Livewire;
@@ -22,6 +23,7 @@ class ButtonGenerateDatabaseTest extends TestCase
             ->call('doGenerate')
             ->assertDispatched('generate-success');
 
-        $this->assertDatabaseCount('division_templates', 4);
+        $total = DivisionRepository::getDivisionTemplate();
+        $this->assertDatabaseCount('division_templates', count($total));
     }
 }

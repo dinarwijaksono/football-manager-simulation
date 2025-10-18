@@ -22,6 +22,9 @@ class CompetitionController extends Controller
 
     public function standing(int $competitionId)
     {
-        return view('competition.standing');
+        $data['competitionId'] = $competitionId;
+        $data['competition'] = Division::find($competitionId);
+
+        return view('competition.competition-standing', $data);
     }
 }
