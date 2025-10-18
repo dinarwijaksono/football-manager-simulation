@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomePageController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TimetableController;
+use App\Http\Middleware\OnlyFirstCurrentDateMiddleware;
 use App\Http\Middleware\OnlyGuest;
 use App\Http\Middleware\OnlySelectProfile;
 use Illuminate\Support\Facades\Route;
@@ -16,7 +17,7 @@ Route::get('/setting', [HomePageController::class, 'setting'])->middleware(OnlyG
 Route::get('/create-profile', [HomePageController::class, 'createProfile'])->middleware(OnlyGuest::class);
 Route::post('/store-profile', [HomePageController::class, 'storeProfile'])->middleware(OnlyGuest::class);
 Route::delete('/delete-session', [HomePageController::class, 'deleteSession'])->middleware(OnlySelectProfile::class);
-Route::get('/select-club', [HomePageController::class, 'selectClub'])->middleware(OnlySelectProfile::class);
+Route::get('/select-club', [HomePageController::class, 'selectClub'])->middleware([OnlySelectProfile::class, OnlyFirstCurrentDateMiddleware::class]);
 Route::get('/list-profile', [HomePageController::class, 'listProfile'])->middleware(OnlyGuest::class);
 Route::post('/continue-game/{profileId}', [HomePageController::class, 'continueGame'])->middleware(OnlyGuest::class);
 Route::delete('/delete-profile/{profileId}', [HomePageController::class, 'deleteProfile'])->middleware(OnlyGuest::class);
