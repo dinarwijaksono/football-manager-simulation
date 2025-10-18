@@ -66,7 +66,7 @@ class HomePageController extends Controller
     public function listProfile()
     {
         $data['listProfile'] = Profile::get()
-            ->sortByDesc('created_at');
+            ->sortByDesc('updated_at');
 
         return view('home-page.list-profile', $data);
     }

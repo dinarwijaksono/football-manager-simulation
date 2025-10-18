@@ -33,7 +33,7 @@
 
                             <li>
                                 <span>Terakhir dimainkan
-                                    {{ date('H:i, d F Y', strtotime($profile->created_at)) }}</span>
+                                    {{ date('H:i, d F Y', strtotime($profile->updated_at)) }}</span>
                             </li>
                         </ul>
 
