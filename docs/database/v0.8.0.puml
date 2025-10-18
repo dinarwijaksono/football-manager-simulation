@@ -60,12 +60,12 @@ entity "standings" {
   season : integer
   rangking : integer
   played : int
-  wins : int
-  draws : int
-  losses : int
-  goals_for : int
-  goals_against : int
-  points : int
+  win : int
+  draw : int
+  lost : int
+  gol_in : int
+  gol_out : int
+  point : int
   updated_at : datetime
 }
 

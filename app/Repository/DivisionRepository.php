@@ -27,6 +27,28 @@ class DivisionRepository
                 'level' => 2,
                 'number_of_club' => 10,
                 'number_of_promotion' => 3,
+                'number_of_degradation' => 3,
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now()
+            ],
+            [
+                'country_id' => 'id_ID',
+                'country' => 'indonesia',
+                'name' => 'Indonesia Liga 3',
+                'level' => 3,
+                'number_of_club' => 10,
+                'number_of_promotion' => 3,
+                'number_of_degradation' => 3,
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now()
+            ],
+            [
+                'country_id' => 'id_ID',
+                'country' => 'indonesia',
+                'name' => 'Indonesia Liga 4',
+                'level' => 4,
+                'number_of_club' => 10,
+                'number_of_promotion' => 3,
                 'number_of_degradation' => 0,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()

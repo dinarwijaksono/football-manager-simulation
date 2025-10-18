@@ -33,7 +33,7 @@ class Navbar extends Component
 
     public function nextDay()
     {
-        $service = app()->make(NextDayService::class);
+        $service = new NextDayService($this->profile->id);
         $service->nextDay($this->profile->id);
 
         $this->dispatch('refresh')->self();
