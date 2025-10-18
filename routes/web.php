@@ -33,7 +33,7 @@ Route::get('/timetable/match-result/{id}', [TimetableController::class, 'matchRe
 Route::get('/profile', [ProfileController::class, 'profileDetail'])->middleware(OnlySelectProfile::class);
 
 // Club
-Route::get('/club/detail-club/{clubId}', [ClubController::class, 'detailClub'])->middleware(OnlySelectProfile::class);
+Route::get('/club/info/{clubId}', [ClubController::class, 'info'])->middleware(OnlySelectProfile::class);
 Route::get('/club/detail-club/{clubId}/timetable', [ClubController::class, 'timetable'])->middleware(OnlySelectProfile::class);
 Route::get('/club/history/{clubId}', [ClubController::class, 'history'])->middleware(OnlySelectProfile::class);
 
