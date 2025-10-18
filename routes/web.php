@@ -39,5 +39,5 @@ Route::get('/club/history/{clubId}', [ClubController::class, 'history'])->middle
 
 // Competition
 Route::get('/competition', [CompetitionController::class, 'competition'])->middleware(OnlySelectProfile::class);
-Route::get('/competition/detail-competition/{competitionId}', [CompetitionController::class, 'detailCompetition'])->middleware(OnlySelectProfile::class);
+Route::get('/competition/info/{competitionId}', [CompetitionController::class, 'competitionInfo'])->middleware(OnlySelectProfile::class);
 Route::get('/competition/standing/{competitionId}', [CompetitionController::class, 'standing'])->middleware(OnlySelectProfile::class);

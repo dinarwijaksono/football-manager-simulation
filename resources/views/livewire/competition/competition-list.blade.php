@@ -7,7 +7,7 @@
                         <td class="w-1/12 py-1">Nama</td>
                         <td class="w-1/12 py-1 text-center">:</td>
                         <td class="w-10/12 py-1">
-                            <a href="/competition/detail-competition/{{ $division->id }}"
+                            <a href="/competition/info/{{ $division->id }}"
                                 class="hover:underline">{{ $division->name }}</a>
                         </td>
                     </tr>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Division;
 use Illuminate\Http\Request;
 
 class CompetitionController extends Controller
@@ -11,9 +12,12 @@ class CompetitionController extends Controller
         return view('competition.competition');
     }
 
-    public function detailCompetition(int $competitionId)
+    public function competitionInfo(int $competitionId)
     {
-        return view('competition.detail-competition');
+        $data['competitionId'] = $competitionId;
+        $data['competition'] = Division::find($competitionId);
+
+        return view('competition.competition-info', $data);
     }
 
     public function standing(int $competitionId)
