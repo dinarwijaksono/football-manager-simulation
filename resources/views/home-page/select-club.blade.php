@@ -18,13 +18,13 @@
                 @csrf @method('delete')
 
                 <div class="flex justify-between p-2">
-                    <h3 class="font-semibold">Pilih Club untuk dilatih {{ session()->get('profile-id') }}</h3>
+                    <h3 class="font-semibold">Pilih Club untuk dilatih</h3>
 
                     <button type="submit" class="btn btn-xs btn-warning">Kembali ke home</button>
                 </div>
             </form>
 
-            @livewire('setting.club-template-list')
+            @livewire('club.select-club')
 
             <div class="flex justify-end p-2 gap-2">
                 <a href="/dashboard" class="btn btn-sm btn-primary">Pilih tanpa pekerjaan</a>
