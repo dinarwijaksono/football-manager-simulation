@@ -1,6 +1,8 @@
 <nav class="navbar bg-base-100 shadow-sm px-12 flex">
     <div class="navbar-start w-3/12">
-        <a class="btn btn-ghost text-xl">Club Name</a>
+        @if (!is_null($clubName))
+            <a href="/club/detail-club/{{ $clubId }}" class="btn btn-ghost text-xl">{{ $clubName }}</a>
+        @endif
     </div>
 
     <div class="navbar-center flex justify-end w-8/12">
