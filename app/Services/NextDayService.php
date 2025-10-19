@@ -3,8 +3,10 @@
 namespace App\Services;
 
 use App\Models\Club;
+use App\Models\MatchSchedule;
 use App\Models\Profile;
 use App\Models\Standing;
+use App\Repository\MatchScheduleRepository;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -30,6 +32,12 @@ class NextDayService
                 self::createStanding();
             }
 
+            // create match schedule
+            if ($this->profile->current_date == mktime(0, 0, 0, 1, 3, $season)) {
+                self::createMatchSchedule();
+            }
+
+            // update current_date
             $this->profile->update([
                 'current_date' => $this->profile->current_date + 24 * 60 * 60,
             ]);
@@ -39,7 +47,8 @@ class NextDayService
             DB::rollBack();
 
             Log::error('next day failed', [
-                'message' => $th->getMessage()
+                'message' => $th->getMessage(),
+                'query' => $th
             ]);
         }
     }
@@ -78,6 +87,48 @@ class NextDayService
             }
 
             Standing::insert($data);
+            $data = [];
+        }
+    }
+
+    public function createMatchSchedule()
+    {
+        $clubs = DB::table('clubs')
+            ->where('profile_id', $this->profile->id)
+            ->select('*')
+            ->get()
+            ->groupBy('division_id')
+            ->toArray();
+
+        $season = date('Y', $this->profile->current_date);
+        $firstDate = mktime(0, 0, 0, 1, 1, $season);
+
+        foreach ($clubs as $division => $key) {
+            $schedule = MatchScheduleRepository::getSchedule(8);
+            $data = [];
+
+            for ($i = 0; $i < count($schedule); $i++) {
+                $matchDate = $firstDate + ($schedule[$i]['number_date'] * 24 * 60 * 60);
+
+                $data[] = [
+                    'profile_id' => $this->profile->id,
+                    'division_id' => $division,
+                    'season' => $season,
+                    'period' => date('F', $matchDate),
+                    'match_date' => $matchDate,
+                    'home_club_id' => $key[$schedule[$i]['home_index']]->id,
+                    'away_club_id' => $key[$schedule[$i]['away_index']]->id,
+                    'type' => 'schedule',
+                    'home_score' => 0,
+                    'away_score' => 0,
+                    'created_at' => Carbon::now(),
+                    'updated_at' => Carbon::now(),
+                ];
+
+                // dd($data);
+            }
+
+            MatchSchedule::insert($data);
             $data = [];
         }
     }

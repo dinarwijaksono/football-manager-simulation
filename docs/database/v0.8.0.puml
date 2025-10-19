@@ -80,13 +80,14 @@ entity "competition_result" {
   updated_at : datetime
 }
 
-entity "match" {
+entity "match_schedule" {
   *id : bigint [PK]
   *profile_id : biginteger [FK -> profile.id]
   *division_id : biginteger [FK -> division.id]
   season : integer
-  *home_club_id : bigint [FK -> club.id]
-  *away_club_id : bigint [FK -> club.id]
+  home_club_id : integer [FK -> club.id]
+  away_club_id : interger [FK -> club.id]
+  period : string(20)
   match_date : datetime
   home_score : int
   away_score : int

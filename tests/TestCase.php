@@ -26,5 +26,6 @@ abstract class TestCase extends BaseTestCase
         DB::table('divisions')->delete();
         DB::table('clubs')->delete();
         DB::table('standings')->delete();
+        DB::table('match_schedules')->delete();
     }
 }
