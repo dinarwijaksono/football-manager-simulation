@@ -6,7 +6,7 @@
     <ul class="menu menu-xs menu-horizontal rounded-box">
         <li><a href="/competition/info/{{ $competitionId }}" @class(['underline' => $currentPath == 'info'])>Info</a></li>
         <li><a href="/competition/standing/{{ $competitionId }}" @class(['underline' => $currentPath == 'standing'])>Klasemen</a></li>
-        <li><a>Jadwal</a></li>
+        <li><a href="/competition/timetable/{{ $competitionId }}" @class(['underline' => $currentPath == 'timetable'])>Jadwal</a></li>
         <li><a>Sejarah</a></li>
     </ul>
 </div>

@@ -27,4 +27,12 @@ class CompetitionController extends Controller
 
         return view('competition.competition-standing', $data);
     }
+
+    public function timetable(int $competitionId)
+    {
+        $data['competitionId'] = $competitionId;
+        $data['competition'] = Division::find($competitionId);
+
+        return view('competition.competition-timetable', $data);
+    }
 }
