@@ -40,7 +40,9 @@ class CompetitionStanding extends Component
         $this->profile = Profile::find(session('profile-id'));
         $this->currentSeasonIndex = count($this->season) - 1;
 
-        self::showTable();
+        if (!$this->season->isEmpty()) {
+            self::showTable();
+        }
     }
 
     public function getListeners()
